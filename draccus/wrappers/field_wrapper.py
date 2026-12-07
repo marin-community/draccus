@@ -330,6 +330,12 @@ class FieldWrapper(Wrapper[dataclasses.Field]):
         return self._parent
 
     def add_action(self, parser) -> None:
+        tpe = self.arg_options.get("type")
+        if tpe is not None and not callable(tpe):
+            # argparse rejects a `type` that is not callable, and since Python 3.14 a `Union`
+            # such as `Optional[int]` is not. The hint is only there for the help text (values
+            # are read as `str` and decoded later), so register it as a name for `str`.
+            parser.register("type", tpe, str)
         parser.add_argument(*self.option_strings, **self.arg_options)
 
 
