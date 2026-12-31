@@ -71,7 +71,7 @@ ignore = ["A003", "RUF009"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = ["cache"]
+exclude = ["cache", "tests", "tests.*"]
 
 [tool.setuptools.package-data]
 "draccus" = ["py.typed"]
